@@ -1,18 +1,23 @@
-import { describe, it, expect } from "@jest/globals";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import { graph } from "../src/agent/graph.js";
 
 describe("Graph", () => {
-  it("should process input through the graph", async () => {
-    const input = "What is the capital of France?";
-    const result = await graph.invoke({ messages: [input] });
+  it(
+    "should process input through the graph",
+    { timeout: 30_000 },
+    async () => {
+      const input = "What is the capital of France?";
+      const result = await graph.invoke({ messages: [input] });
 
-    expect(result).toBeDefined();
-    expect(typeof result).toBe("object");
-    expect(result.messages).toBeDefined();
-    expect(Array.isArray(result.messages)).toBe(true);
-    expect(result.messages.length).toBeGreaterThan(0);
+      assert.ok(result);
+      assert.equal(typeof result, "object");
+      assert.ok(result.messages);
+      assert.ok(Array.isArray(result.messages));
+      assert.ok(result.messages.length > 0);
 
-    const lastMessage = result.messages[result.messages.length - 1];
-    expect(lastMessage.content.toString().toLowerCase()).toContain("hi");
-  }, 30000); // Increased timeout to 30 seconds
+      const lastMessage = result.messages[result.messages.length - 1];
+      assert.match(lastMessage.content.toString().toLowerCase(), /hi/);
+    },
+  );
 });

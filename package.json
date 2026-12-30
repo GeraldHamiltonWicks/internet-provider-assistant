@@ -2,7 +2,7 @@
   "name": "example-graph",
   "version": "0.0.1",
   "description": "A starter template for creating a LangGraph workflow.",
-  "packageManager": "yarn@1.22.22",
+  "packageManager": "npm@10.9.9",
   "main": "my_app/graph.ts",
   "author": "Your Name",
   "license": "MIT",
@@ -11,14 +11,15 @@
   "scripts": {
     "build": "tsc",
     "clean": "rm -rf dist",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPatterns=\\.test\\.ts$ --testPathIgnorePatterns=\\.int\\.test\\.ts$",
-    "test:int": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPatterns=\\.int\\.test\\.ts$",
+    "test": "npm run build && node --test dist/tests/agent.test.js",
+    "test:int": "npm run build && node --test dist/tests/graph.int.test.js",
     "format": "prettier --write .",
     "lint": "eslint src",
     "format:check": "prettier --check .",
     "lint:langgraph-json": "node scripts/checkLanggraphPaths.js",
-    "lint:all": "yarn lint & yarn lint:langgraph-json & yarn format:check",
-    "test:all": "yarn test && yarn test:int && yarn lint:langgraph"
+    "lint:all": "npm run lint & npm run lint:langgraph-json & npm run format:check",
+    "test:all": "npm run test && npm run test:int && npm run lint:langgraph-json",
+    "langgraph:serve": "npx @langchain/langgraph-cli dev"
   },
   "dependencies": {
     "@langchain/core": "^1.5.1",
@@ -29,7 +30,7 @@
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
     "@tsconfig/recommended": "^1.0.14",
-    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "@typescript/native": "npm:typescript@^7.0.2",
@@ -39,9 +40,7 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-no-instanceof": "^1.0.1",
     "eslint-plugin-prettier": "^5.5.7",
-    "jest": "^30.5.2",
     "prettier": "^3.10.1",
-    "ts-jest": "^29.4.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "resolutions": {

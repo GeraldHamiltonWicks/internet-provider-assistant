@@ -52,7 +52,7 @@ End setup instructions
 4. Install dependencies
 
 ```
-yarn install
+npm install
 ```
 
 5. Customize the code as needed.

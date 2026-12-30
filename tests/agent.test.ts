@@ -1,8 +1,10 @@
-import { describe, it, expect } from "@jest/globals";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import { route } from "../src/agent/graph.js";
+
 describe("Routers", () => {
-  it("Test route", async () => {
+  it("Test route", { timeout: 100_000 }, async () => {
     const res = route({ messages: [] });
-    expect(res).toEqual("callModel");
-  }, 100_000);
+    assert.equal(res, "callModel");
+  });
 });
