@@ -1,5 +1,5 @@
 {
-  "name": "example-graph",
+  "name": "internet-provider-assistant",
   "version": "0.0.1",
   "description": "A starter template for creating a LangGraph workflow.",
   "packageManager": "npm@10.9.9",
