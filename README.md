@@ -75,6 +75,58 @@ You can also extend this template by:
 - Implementing additional logic for handling specific types of user queries or tasks.
 - Add retrieval-augmented generation (RAG) capabilities by integrating [external APIs or databases](https://langchain-ai.github.io/langgraphjs/tutorials/rag/langgraph_agentic_rag/) to provide more customized responses.
 
+## Project structure
+
+The current graph is organized by responsibility:
+
+```text
+src/
+  agent/
+    graph.ts
+    state.ts
+    nodes/
+      identify-intent.ts
+      call-model.ts
+      upper-case-node.ts
+      lower-case-node.ts
+      chat-response-node.ts
+    routes/
+      route-by-command.ts
+  server.ts
+tests/
+  agent.test.ts
+  graph.int.test.ts
+langgraph.json
+```
+
+- `graph.ts` connects nodes and routes into the graph exposed by `langgraph.json`.
+- `state.ts` defines the graph state.
+- `nodes/` contains the graph's individual processing steps.
+- `routes/` contains conditional routing functions, named for the decisions they make.
+- `tests/` contains unit and graph integration tests.
+
+As the graph grows, add related nodes and routing functions to their existing folders. If the project gains multiple independent graphs, group each graph by feature so its state, nodes, and routes stay together:
+
+```text
+src/
+  graphs/
+    text-transform/
+      graph.ts
+      state.ts
+      nodes/
+      routes/
+    internet-support/
+      graph.ts
+      state.ts
+      nodes/
+      routes/
+  shared/
+    integrations/
+    utils/
+```
+
+Keep code graph-specific until another graph actually needs it; move genuinely reused integrations or utilities into `shared/`. Register each graph in `langgraph.json`.
+
 ## Development
 
 While iterating on your graph, you can edit past state and rerun your app from previous states to debug specific nodes. Local changes will be automatically applied via hot reload. Try experimenting with:
