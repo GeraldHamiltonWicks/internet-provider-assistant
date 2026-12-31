@@ -3,21 +3,14 @@ import { describe, it } from "node:test";
 import { graph } from "../src/agent/graph.js";
 
 describe("Graph", () => {
-  it(
-    "should process input through the graph",
-    { timeout: 30_000 },
-    async () => {
-      const input = "What is the capital of France?";
-      const result = await graph.invoke({ messages: [input] });
+  it("converts messages to the requested case and leaves other messages unchanged", async () => {
+    const upperResult = await graph.invoke({ messages: ["uppercase: Hello World"] });
+    assert.equal(upperResult.output, "UPPERCASE: HELLO WORLD");
 
-      assert.ok(result);
-      assert.equal(typeof result, "object");
-      assert.ok(result.messages);
-      assert.ok(Array.isArray(result.messages));
-      assert.ok(result.messages.length > 0);
+    const lowerResult = await graph.invoke({ messages: ["lowercase: Hello World"] });
+    assert.equal(lowerResult.output, "lowercase: hello world");
 
-      const lastMessage = result.messages[result.messages.length - 1];
-      assert.match(lastMessage.content.toString().toLowerCase(), /hi/);
-    },
-  );
+    const unchangedResult = await graph.invoke({ messages: ["Hello World"] });
+    assert.equal(unchangedResult.output, "Hello World");
+  });
 });

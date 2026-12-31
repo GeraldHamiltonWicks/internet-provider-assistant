@@ -18,7 +18,8 @@
     "strictFunctionTypes": false,
     "outDir": "dist",
     "types": ["node"],
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "rewriteRelativeImportExtensions": true
   },
   "include": ["**/*.ts", "**/*.js"],
   "exclude": ["node_modules", "dist"]
